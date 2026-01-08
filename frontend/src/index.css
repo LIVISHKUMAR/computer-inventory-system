@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #f9fafb;
+    --text: #111827;
+    --card: #ffffff;
+    --muted: #6b7280;
+    --muted-2: #4b5563;
+    --muted-3: #9ca3af;
+    --border: #e5e7eb;
+    --hover: rgba(148, 163, 184, 0.15);
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --primary-soft-hover: #dbeafe;
+    --primary-soft-text: #1d4ed8;
+  }
+
+  [data-theme='dark'] {
+    --bg: #0b1220;
+    --text: #e5e7eb;
+    --card: #0f172a;
+    --muted: #9ca3af;
+    --muted-2: #cbd5e1;
+    --muted-3: #64748b;
+    --border: #1f2937;
+    --hover: rgba(148, 163, 184, 0.12);
+    --primary: #60a5fa;
+    --primary-hover: #3b82f6;
+    --primary-soft: rgba(96, 165, 250, 0.14);
+    --primary-soft-hover: rgba(96, 165, 250, 0.22);
+    --primary-soft-text: #93c5fd;
+  }
+
+  [data-theme='blue'] {
+    --bg: #f5faff;
+    --text: #0f172a;
+    --card: #ffffff;
+    --muted: #475569;
+    --muted-2: #334155;
+    --muted-3: #64748b;
+    --border: #e2e8f0;
+    --hover: rgba(59, 130, 246, 0.08);
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #e0f2fe;
+    --primary-soft-hover: #bae6fd;
+    --primary-soft-text: #1d4ed8;
+  }
+
+  [data-theme='green'] {
+    --bg: #f5fff9;
+    --text: #052e16;
+    --card: #ffffff;
+    --muted: #166534;
+    --muted-2: #14532d;
+    --muted-3: #4d7c0f;
+    --border: #dcfce7;
+    --hover: rgba(34, 197, 94, 0.10);
+    --primary: #16a34a;
+    --primary-hover: #15803d;
+    --primary-soft: #dcfce7;
+    --primary-soft-hover: #bbf7d0;
+    --primary-soft-text: #166534;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+  
+  body {
+    @apply font-sans;
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  /* Map common Tailwind utility colors to theme variables so existing JSX follows themes */
+  .bg-white { background-color: var(--card) !important; }
+  .bg-gray-50 { background-color: var(--bg) !important; }
+  .border-gray-100, .border-gray-200, .border-gray-300 { border-color: var(--border) !important; }
+
+  .text-gray-900 { color: var(--text) !important; }
+  .text-gray-700 { color: var(--muted-2) !important; }
+  .text-gray-600, .text-gray-500 { color: var(--muted) !important; }
+  .text-gray-400 { color: var(--muted-3) !important; }
+
+  .hover\:bg-gray-50:hover { background-color: var(--hover) !important; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-white;
+  }
+  
+  .btn-primary {
+    @apply btn text-white;
+    background-color: var(--primary);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--primary-hover);
+  }
+  
+  .btn-secondary {
+    @apply btn;
+    background-color: rgba(148, 163, 184, 0.15);
+    color: var(--text);
+  }
+
+  .btn-secondary:hover {
+    background-color: rgba(148, 163, 184, 0.25);
+  }
+  
+  .btn-outline {
+    @apply btn border border-gray-300 bg-transparent hover:bg-gray-50;
+  }
+  
+  .btn-sm {
+    @apply h-9 px-3 rounded-md;
+  }
+  
+  .btn-md {
+    @apply h-10 py-2 px-4;
+  }
+  
+  .btn-lg {
+    @apply h-11 px-8 rounded-md;
+  }
+  
+  .card {
+    @apply rounded-xl shadow-soft border;
+    background-color: var(--card);
+  }
+  
+  .input {
+    @apply flex h-10 w-full rounded-md border px-3 py-2 text-sm ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+    background-color: var(--card);
+    color: var(--text);
+  }
+
+  .input::placeholder {
+    color: var(--muted);
+  }
+  
+  .label {
+    @apply text-sm font-medium mb-1 block;
+    color: var(--muted);
+  }
+  
+  .sidebar-item {
+    @apply flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors;
+    color: var(--text);
+  }
+
+  .sidebar-item:hover {
+    background-color: var(--hover);
+  }
+  
+  .sidebar-item-active {
+    @apply sidebar-item;
+    background-color: var(--primary-soft);
+    color: var(--primary-soft-text);
+  }
+
+  .sidebar-item-active:hover {
+    background-color: var(--primary-soft-hover);
+  }
+  
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .badge-success {
+    @apply badge bg-green-100 text-green-800;
+  }
+  
+  .badge-warning {
+    @apply badge bg-yellow-100 text-yellow-800;
+  }
+  
+  .badge-danger {
+    @apply badge bg-red-100 text-red-800;
+  }
+  
+  .badge-info {
+    @apply badge bg-blue-100 text-blue-800;
+  }
+  
+  .badge-gray {
+    @apply badge bg-gray-100 text-gray-800;
+  }
+}
